@@ -3,35 +3,26 @@
 
 int	main(void)
 {
-	std::cout << "=== Construction ===" << std::endl;
-	ClapTrap	alice("Alice");
-	ClapTrap	bob("Bob");
+	std::cout << "--- constructors ---" << std::endl;
+	ClapTrap	maryam("Maryam");
+	ClapTrap	jana("Jana");
 
-	std::cout << std::endl << "=== Attacks and repairs ===" << std::endl;
-	alice.attack("Bob");
-	alice.attack("Bob");
-	alice.beRepaired(5);
-	alice.takeDamage(4);
+	std::cout << std::endl << "--- attack ---" << std::endl;
+	jana.attack("Maryam");
 
-	std::cout << std::endl << "=== Energy exhaustion ===" << std::endl;
-	ClapTrap	tired("Tired");
-	for (int i = 0; i < 11; ++i)
-		tired.attack("a dummy");
+	std::cout << std::endl << "--- damage ---" << std::endl;
+	jana.takeDamage(4);
 
-	std::cout << std::endl << "=== Hit point exhaustion ===" << std::endl;
-	ClapTrap	weak("Weak");
-	weak.takeDamage(10);
-	weak.attack("a dummy");
-	weak.beRepaired(3);
-	weak.takeDamage(1);
+	std::cout << std::endl << "--- repair ---" << std::endl;
+	jana.beRepaired(2);
 
-	std::cout << std::endl << "=== Copy and assignment ===" << std::endl;
-	ClapTrap	copy(alice);
-	copy.attack("a dummy");
-	ClapTrap	assigned("Assigned");
-	assigned = bob;
-	assigned.attack("a dummy");
+	std::cout << std::endl << "--- exhaust Maryam's energy ---" << std::endl;
+	for (int i = 0; i < 10; ++i)
+		maryam.attack("Jana");
 
-	std::cout << std::endl << "=== Destruction ===" << std::endl;
+	std::cout << std::endl << "--- repair with no energy ---" << std::endl;
+	maryam.beRepaired(1);
+
+	std::cout << std::endl << "--- destructors ---" << std::endl;
 	return (0);
 }

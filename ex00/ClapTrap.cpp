@@ -1,5 +1,6 @@
 #include "ClapTrap.hpp"
 # include <iostream>
+# include <limits>
 
 ClapTrap::ClapTrap(void)
 	: _name("unnamed"),
@@ -97,7 +98,10 @@ void	ClapTrap::beRepaired(unsigned int amount)
 		return ;
 	}
 	_energyPoints--;
-	_hitPoints += amount;
+	if (amount > std::numeric_limits<unsigned int>::max() - _hitPoints)
+		_hitPoints = std::numeric_limits<unsigned int>::max();
+	else
+		_hitPoints += amount;
 	std::cout << "ClapTrap " << _name << " repairs itself for " << amount
 		<< " points! Hit points: " << _hitPoints << "." << std::endl;
 }
